@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <!-- Excel yaratish kutubxonasi -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Panel - Guliston DPI</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    th, td {
+      padding: 0.5rem;
+      border: 1px solid #ccc;
+      text-align: left;
+    }
+    form {
+      margin-bottom: 2rem;
+    }
+    input, select, button {
+      padding: 0.5rem;
+      margin: 0.25rem;
+    }
+    .form-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Admin Panel</h1>
+    <nav>
+      <a href="index.html">Bosh sahifa</a>
+      <a href="yotoqxona1.html">Yotoqxona 1</a>
+      <a href="yotoqxona2.html">Yotoqxona 2</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2>Yangi talaba qo‘shish</h2>
+
+    <form id="addForm">
+      <div class="form-group">
+        <input type="text" id="full_name" placeholder="F.I.O" required />
+
+        <select id="faculty" required>
+          <option value="" disabled selected>Fakultetni tanlang</option>
+          <option>Aniq va tabiiy fanlar fakulteti</option>
+          <option>Gumanitar fanlar va jismoniy madaniyat fakulteti</option>
+          <option>Pedagogika fakulteti</option>
+          <option>Tillarni o‘qitish fakulteti</option>
+        </select>
+
+        <select id="major" required>
+          <option value="" disabled selected>Yo‘nalishni tanlang</option>
+          <option>Maktabgacha ta'lim</option>
+          <option>Boshlang‘ich talim</option>
+          <option>Pedagogika</option>
+          <option>Jismoniy madaniyat</option>
+          <option>Ta'sviriy sa'nat va muhandislik grafikasi</option>
+          <option>Tarix</option>
+          <option>Milliy g‘oya va ma'naviyat asoslari huquq ta'limi</option>
+          <option>Fizika</option>
+          <option>Matematika</option>
+          <option>Amaliy matematika</option>
+          <option>Texnologik ta'lim</option>
+          <option>Biologiya</option>
+          <option>Kimyo</option>
+          <option>Geografiya</option>
+          <option>O‘zbek tili va adabiyoti</option>
+          <option>Ona tili va adabiyoti: Rus tili</option>
+          <option>Ona tili va adabiyoti: Qozoq tili</option>
+          <option>Xorijiy til va adabiyoti: Ingliz tili</option>
+        </select>
+
+        <input type="number" id="course" placeholder="Kurs" min="1" max="4" required />
+        <input type="number" id="room_number" placeholder="Xona raqami" min="1" max="100" required />
+        <input type="number" id="bed_number" placeholder="Joy raqami" min="1" max="4" required />
+        <select id="yotoqxona" required>
+          <option value="1">Yotoqxona 1</option>
+          <option value="2">Yotoqxona 2</option>
+        </select>
+        <button type="submit">Qo‘shish</button>
+      </div>
+    </form>
+
+    <!--  TUGMA: "Talabalar ro‘yxati" sarlavhasi yonida -->
+    <h2>Talabalar ro‘yxati
+      <button id="downloadBtn" style="margin-left:1rem; font-size:0.9em;">Excelga yuklab olish</button>
+    </h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>F.I.O</th>
+          <th>Fakultet</th>
+          <th>Yo‘nalish</th>
+          <th>Kurs</th>
+          <th>Yotoqxona</th>
+          <th>Xona</th>
+          <th>Joy</th>
+          <th>Amallar</th>
+        </tr>
+      </thead>
+      <tbody id="studentsTable"></tbody>
+    </table>
+
+    <!-- sahifalar tugmalari -->
+    <div id="pagination" style="margin-top:1rem;"></div>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

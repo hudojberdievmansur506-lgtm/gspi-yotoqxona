@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guliston DPI - Yotoqxona</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ===== SODDA STATISTIKA ===== */
+    .stats-section {
+      padding: 1.5rem 1rem;
+      text-align: center;
+      background: #f4f6f8;
+    }
+    .stats-section h2 {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #004d99;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .stat-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .stat-card .icon {
+      font-size: 1.5rem;
+      margin-bottom: .3rem;
+    }
+    .stat-card .number {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #004d99;
+    }
+    .stat-card .label {
+      font-size: .75rem;
+      color: #555;
+    }
+
+    /* ===== SODDA ACCORDION ===== */
+    .detail-stats {
+      padding: 1rem;
+      background: white;
+      margin: 1rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+    }
+    .detail-stats h2 {
+      font-size: 1.2rem;
+      margin-bottom: .8rem;
+      color: #004d99;
+      text-align: center;
+    }
+    #statsLoader {
+      font-size: .8rem;
+      text-align: center;
+      color: #666;
+    }
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+    .acc-item {
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .acc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .4rem .6rem;
+      background: #f0f0f0;
+      font-size: .8rem;
+      cursor: pointer;
+    }
+    .acc-header .count {
+      background: #ddd;
+      padding: .1rem .3rem;
+      border-radius: 3px;
+      font-size: .7rem;
+    }
+    .acc-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .2s ease;
+      background: #fafafa;
+      font-size: .7rem;
+    }
+    .acc-body.open {
+      max-height: 200px;
+    }
+    .acc-body section {
+      padding: .4rem .6rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .acc-body h4 {
+      margin-bottom: .2rem;
+      font-size: .75rem;
+      color: #333;
+    }
+    .mini-bar {
+      display: flex;
+      gap: .2rem;
+      flex-wrap: wrap;
+    }
+    .mini-card {
+      background: white;
+      border: 1px solid #ddd;
+      padding: .3rem .4rem;
+      border-radius: 3px;
+      font-size: .65rem;
+      min-width: 45px;
+      text-align: center;
+    }
+    .mini-card .num {
+      font-weight: 600;
+      color: #004d99;
+    }
+
+    /* ===== INTRO & CARDS ===== */
+    .intro {
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .intro h2 {
+        font-size: 1.5rem;
+        margin-bottom: .5rem;
+        color: #004d99;
+    }
+    .intro p {
+        font-size: 1rem;
+        color: #555;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    .cards {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        padding: 1.5rem 1rem;
+        flex-wrap: wrap;
+    }
+    .card {
+        background: white;
+        border: 1px solid #ddd;
+        padding: 1.5rem;
+        border-radius: 8px;
+        width: 220px;
+        text-align: center;
+    }
+    .card h3 {
+        margin-bottom: .5rem;
+        color: #004d99;
+    }
+    .card p {
+        color: #666;
+        margin-bottom: 1rem;
+    }
+    .card a {
+        display: inline-block;
+        padding: .5rem 1rem;
+        background: #0077cc;
+        color: white;
+        text-decoration: none;
+        border-radius: 4px;
+        font-size: .9rem;
+    }
+    .card a:hover {
+        background: #005fa3;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: 1fr; }
+      .cards { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Guliston Davlat Pedagogika Instituti</h1>
+    <nav>
+      <a href="index.html">Bosh sahifa</a>
+      <a href="yotoqxona1.html">Yotoqxona 1</a>
+      <a href="yotoqxona2.html">Yotoqxona 2</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Umumiy statistika -->
+    <section class="stats-section">
+      <h2>Umumiy ko‘rsatkichlar</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="icon">🏠</div>
+          <div>
+            <span class="number" id="freeRooms">0</span>
+            <span class="label">Bosh xonalar</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">🛏️</div>
+          <div>
+            <span class="number" id="freeBeds">0</span>
+            <span class="label">Bosh joylar</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">🎓</div>
+          <div>
+            <span class="number" id="faculties">4</span>
+            <span class="label">Fakultetlar</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">📚</div>
+          <div>
+            <span class="number" id="majors">19</span>
+            <span class="label">Yo‘nalishlar</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="icon">📊</div>
+          <div>
+            <span class="number" id="courses">4</span>
+            <span class="label">Kurslar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Asl matn va kartochkalar -->
+    <section class="intro">
+      <h2>Yotoqxonalar haqida ma’lumot</h2>
+      <p>Institutimizda 2 ta yotoqxona mavjud. Har birida 100 ta xona, jami 400 ta joy.</p>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h3>Yotoqxona 1</h3>
+        <p>100 ta xona, 400 ta joy. <a href="yotoqxona1.html">Ko‘rish</a></p>
+      </div>
+      <div class="card">
+        <h3>Yotoqxona 2</h3>
+        <p>100 ta xona, 400 ta joy. <a href="yotoqxona2.html">Ko‘rish</a></p>
+      </div>
+    </section>
+
+    <!-- 3. Detalizatsiya (ixcham accordion) -->
+    <section class="detail-stats">
+      <h2>Detal hisobot – fakultet, yo‘nalish, kurs</h2>
+      <div id="statsLoader">Yuklanmoqda...</div>
+      <div id="statsAccordion" class="accordion"></div>
+    </section>
+  </main>
+
+  <!-- Skriptlar -->
+  <script type="module" src="js/index-stats.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
